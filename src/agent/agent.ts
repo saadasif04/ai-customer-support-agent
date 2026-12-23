@@ -6,7 +6,16 @@ import { toolRegistry } from "../tools/toolRegistry.js";
 
 const MAX_ITERATIONS = 5;
 
-export async function runAgent(prompt: string): Promise<string> {
+export async function runAgent(
+  prompt: string,
+  contents: Content[]
+): Promise<string> {
+
+    contents.push({
+        role: "user",
+        parts: [{ text: prompt }],
+    });
+
     const SYSTEM_INSTRUCTION = `
 You are a professional customer support AI agent.
 
@@ -28,18 +37,17 @@ RESPONSE RULES:
 5. Do not output raw JSON, YAML, or other internal data formats.
 6. Present customer information in clear, professional language.
 7. If a tool fails, explain the issue without exposing internal technical details.
+
+CONVERSATION CONTEXT:
+1. Use previous conversation messages and tool results to resolve references such as "his order" or "that customer".
+2. Reuse previous tool results when they contain sufficient information to answer the current question.
+3. Do not call tools again unnecessarily when the required information is already available in conversation history.
+4. If required identifying information is missing from the current conversation, ask the user for clarification.
+5. Never guess which customer or order the user is referring to.
+6. Do not assume information from conversations that are no longer present in the supplied history.
 `;
 
-  const contents: Content[] = [
-    {
-      role: "user",
-      parts: [{ text: prompt }],
-    },
-  ];
-
   for (let i = 0; i < MAX_ITERATIONS; i++) {
-    console.log(`\nAgent iteration: ${i + 1}`);
-
     const response = await ai.models.generateContent({
       model,
       contents,
@@ -60,10 +68,10 @@ RESPONSE RULES:
 
     const functionCalls = response.functionCalls ?? [];
 
-    console.log(
-  "Requested tools:",
-  functionCalls.map(call => call.name)
-);
+    // console.log(
+    // "Requested tools:",
+    // functionCalls.map(call => call.name)
+    // );
 
     // No function calls means Gemini has produced its final answer.
     if (functionCalls.length === 0) {
