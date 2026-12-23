@@ -1,0 +1,64 @@
+{
+  "customers": [
+    {
+      "customerId": "C001",
+      "name": "Ahmed",
+      "email": "ahmed@example.com",
+      "phone": "+923001234567"
+    },
+    {
+      "customerId": "C002",
+      "name": "Ali",
+      "email": "ali@example.com",
+      "phone": "+923009876543"
+    },
+    {
+      "customerId": "C003",
+      "name": "Sara",
+      "email": "sara@example.com",
+      "phone": "+923331112233"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "12345",
+      "customerId": "C001",
+      "items": ["Laptop", "Wireless Mouse"],
+      "status": "Shipped",
+      "total": 185000,
+      "expectedDelivery": "2026-12-26"
+    },
+    {
+      "orderId": "12346",
+      "customerId": "C001",
+      "items": ["Keyboard"],
+      "status": "Processing",
+      "total": 8500,
+      "expectedDelivery": "2026-12-29"
+    },
+    {
+      "orderId": "12347",
+      "customerId": "C002",
+      "items": ["Monitor"],
+      "status": "Delivered",
+      "total": 45000,
+      "expectedDelivery": "2026-12-20"
+    },
+    {
+      "orderId": "12348",
+      "customerId": "C003",
+      "items": ["Headphones"],
+      "status": "Shipped",
+      "total": 12000,
+      "expectedDelivery": "2026-12-27"
+    },
+    {
+      "orderId": "12349",
+      "customerId": "C002",
+      "items": ["Webcam", "USB Hub"],
+      "status": "Cancelled",
+      "total": 9500,
+      "expectedDelivery": "2026-12-19"
+    }
+  ]
+}
